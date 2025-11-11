@@ -1,0 +1,48 @@
+<div class="container mt-5" style="max-width: 450px;">
+  <h3 class="text-center mb-4">Sign Up</h3>
+  <form (ngSubmit)="onSubmit()">
+    <div class="mb-3">
+      <label>Name</label>
+      <input class="form-control" [(ngModel)]="form.name" name="name" required />
+    </div>
+    <div class="mb-3">
+      <label>Email</label>
+      <input type="email" class="form-control" [(ngModel)]="form.email" name="email" required />
+    </div>
+    <div class="mb-3">
+      <label>Password</label>
+      <input type="password" class="form-control" [(ngModel)]="form.password" name="password" required />
+    </div>
+    <div class="mb-3">
+      <label>Confirm Password</label>
+      <input type="password" class="form-control" [(ngModel)]="form.confirm" name="confirm" required />
+    </div>
+    <div class="mb-3">
+      <label>Role</label>
+      <select class="form-select" [(ngModel)]="form.role" name="role" required>
+        <option value="">Select Role</option>
+        <option>Admin</option>
+        <option>HR</option>
+        <option>Employee</option>
+      </select>
+    </div>
+
+    <div class="mb-3" *ngIf="form.role === 'Employee'">
+      <label>Manager</label>
+      <select class="form-select" [(ngModel)]="form.managerId" name="managerId">
+        <option *ngFor="let m of managers" [value]="m._id">{{ m.name }} ({{ m.role }})</option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label>Department</label>
+      <input class="form-control" [(ngModel)]="form.department" name="department" />
+    </div>
+
+    <button class="btn btn-success w-100">Sign Up</button>
+    <div class="text-danger mt-2" *ngIf="error">{{ error }}</div>
+  </form>
+  <div class="text-center mt-3">
+    <a routerLink="/login">Already have an account?</a>
+  </div>
+</div>
